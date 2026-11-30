@@ -104,7 +104,7 @@ function Note({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(true);
   return <aside style={{ borderLeft: '12px solid #003366', background: '#EEF2F7', padding: open ? '1rem 1.25rem' : '.65rem 1.25rem', margin: '1.25rem 0', borderRadius: '0 8px 8px 0' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: open ? '.45rem' : 0 }}><strong style={{ color: palette.navy, fontSize: '.72rem', letterSpacing: '.06em', textTransform: 'uppercase' }}>Consultant Note</strong><button type="button" onClick={() => setOpen(!open)} aria-label={open ? 'Collapse consultant note' : 'Expand consultant note'} style={{ border: 0, background: 'transparent', color: palette.navy, fontSize: '1.15rem', cursor: 'pointer' }}>{open ? '−' : '+'}</button></div>
-    {open && <div style={{ color: '#333', fontStyle: 'italic', fontSize: '.9rem', lineHeight: 1.7 }}>{children}<span style={{ display: 'block', marginTop: '.6rem', color: palette.navy, fontWeight: 700, fontStyle: 'normal', fontSize: '.78rem' }}>— Yogi, Digital Marketing Consultant</span></div>}
+    {open && <div style={{ color: '#333', fontStyle: 'italic', fontSize: '.9rem', lineHeight: 1.7 }}>{children}<span style={{ display: 'block', marginTop: '.6rem', color: palette.navy, fontWeight: 700, fontStyle: 'normal', fontSize: '.78rem' }}>— Yogi, Team B-Social</span></div>}
   </aside>;
 }
 
