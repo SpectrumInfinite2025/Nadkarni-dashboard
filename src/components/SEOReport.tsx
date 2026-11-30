@@ -136,7 +136,6 @@ function HeroCard({ value, label, bg }: { value: number; label: string; bg: stri
     const obs = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !animated.current) {
         animated.current = true;
-        const duration = 1500;
         const steps = 60;
         const inc = value / steps;
         let cur = 0;

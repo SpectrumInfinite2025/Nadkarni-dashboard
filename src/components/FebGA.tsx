@@ -161,7 +161,7 @@ export default function FebGA() {
     letterSpacing: '0.04em',
   };
 
-  const th = (label: string, right = false): React.CSSProperties => ({
+  const th = (_label: string, right = false): React.CSSProperties => ({
     padding: '0.55rem 0.75rem',
     textAlign: right ? 'right' : 'left',
     whiteSpace: 'nowrap',

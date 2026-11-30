@@ -16,9 +16,11 @@ import JanLinkedIn from './components/JanLinkedIn';
 import JanGA from './components/JanGA';
 import DecLinkedIn from './components/DecLinkedIn';
 import DecGA from './components/DecGA';
+import AugSepReport from './components/AugSepReport';
 
 function App() {
   const [activeTab, setActiveTab] = useState('reports');
+  const [augSepPeriodOpen, setAugSepPeriodOpen] = useState(true);
   const [julAugPeriodOpen, setJulAugPeriodOpen] = useState(true);
   const [julPeriodOpen, setJulPeriodOpen] = useState(false);
   const [julLinkedinOpen, setJulLinkedinOpen] = useState(false);
@@ -92,7 +94,7 @@ function App() {
               Nadkarni Specialty Polymers & Coatings - Analytics Dashboard
             </div>
           </div>
-          <div className="period-label">Latest Report: Jul 15, 2026 – Aug 14, 2026</div>
+          <div className="period-label">Latest Report: Aug 15, 2026 – Sep 14, 2026</div>
         </div>
       </header>
 
@@ -132,14 +134,29 @@ function App() {
           {activeTab === 'reports' && (
             <div className="container">
 
-              {/* ── Jul 15 – Aug 14, 2026 Period (Latest) ── */}
+              {/* ── Aug 15 – Sep 14, 2026 Period (Latest) ── */}
               <div className="period-accordion">
+                <button
+                  className={`period-accordion-header ${augSepPeriodOpen ? 'active' : ''}`}
+                  type="button"
+                  aria-expanded={augSepPeriodOpen}
+                  onClick={() => setAugSepPeriodOpen(!augSepPeriodOpen)}
+                  aria-label="Aug 15 through Sep 14, 2026 report"
+                >
+                  <span className="period-title">Aug 15 through Sep 14, 2026</span>
+                  <span className="period-badge">Latest</span>
+                  <span className="accordion-icon">{augSepPeriodOpen ? '−' : '+'}</span>
+                </button>
+                {augSepPeriodOpen && <AugSepReport />}
+              </div>
+
+              {/* ── Jul 15 – Aug 14, 2026 Period ── */}
+              <div className="period-accordion" style={{ marginTop: '1.5rem' }}>
                 <button
                   className={`period-accordion-header ${julAugPeriodOpen ? 'active' : ''}`}
                   onClick={() => setJulAugPeriodOpen(!julAugPeriodOpen)}
                 >
                   <span className="period-title">Jul–Aug 2026</span>
-                  <span className="period-badge">Latest</span>
                   <span className="accordion-icon">{julAugPeriodOpen ? '−' : '+'}</span>
                 </button>
                 {julAugPeriodOpen && <JulAugReport />}
@@ -764,6 +781,7 @@ function App() {
               <SEOReport />
             </div>
           )}
+
         </div>
       </div>
     </div>
