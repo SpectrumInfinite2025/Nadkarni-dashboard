@@ -18,10 +18,12 @@ import DecLinkedIn from './components/DecLinkedIn';
 import DecGA from './components/DecGA';
 import AugSepReport from './components/AugSepReport';
 import SepOctReport from './components/SepOctReport';
+import OctNovReport from './components/OctNovReport';
 
 function App() {
   const [activeTab, setActiveTab] = useState('reports');
-  const [sepOctPeriodOpen, setSepOctPeriodOpen] = useState(true);
+  const [octNovPeriodOpen, setOctNovPeriodOpen] = useState(true);
+  const [sepOctPeriodOpen, setSepOctPeriodOpen] = useState(false);
   const [augSepPeriodOpen, setAugSepPeriodOpen] = useState(false);
   const [julAugPeriodOpen, setJulAugPeriodOpen] = useState(true);
   const [julPeriodOpen, setJulPeriodOpen] = useState(false);
@@ -84,7 +86,7 @@ function App() {
     statNumbers.forEach((stat) => observer.observe(stat));
 
     return () => observer.disconnect();
-  }, [activeTab, julAugPeriodOpen, julPeriodOpen, julLinkedinOpen, julGAOpen, junPeriodOpen, junLinkedinOpen, junGAOpen, marPeriodOpen, marLinkedinOpen, marGAOpen, marMOMOpen, febPeriodOpen, febLinkedinOpen, febGAOpen, febMOMOpen, janPeriodOpen, janLinkedinOpen, janGAOpen, decPeriodOpen, decLinkedinOpen, decGAOpen, websiteStructureOpen, sepOctPeriodOpen]);
+  }, [activeTab, julAugPeriodOpen, julPeriodOpen, julLinkedinOpen, julGAOpen, junPeriodOpen, junLinkedinOpen, junGAOpen, marPeriodOpen, marLinkedinOpen, marGAOpen, marMOMOpen, febPeriodOpen, febLinkedinOpen, febGAOpen, febMOMOpen, janPeriodOpen, janLinkedinOpen, janGAOpen, decPeriodOpen, decLinkedinOpen, decGAOpen, websiteStructureOpen, octNovPeriodOpen, sepOctPeriodOpen]);
 
   return (
     <div className="dashboard">
@@ -96,7 +98,7 @@ function App() {
               Nadkarni Specialty Polymers & Coatings - Analytics Dashboard
             </div>
           </div>
-          <div className="period-label">Latest Report: Sep 15, 2026 – Oct 14, 2026</div>
+          <div className="period-label">Latest Report: Oct 15, 2026 – Nov 14, 2026</div>
         </div>
       </header>
 
@@ -136,8 +138,24 @@ function App() {
           {activeTab === 'reports' && (
             <div className="container">
 
-              {/* ── Sep 15 – Oct 14, 2026 Period (Latest) ── */}
+              {/* ── Oct 15 – Nov 14, 2026 Period (Latest) ── */}
               <div className="period-accordion">
+                <button
+                  className={`period-accordion-header ${octNovPeriodOpen ? 'active' : ''}`}
+                  type="button"
+                  aria-expanded={octNovPeriodOpen}
+                  onClick={() => setOctNovPeriodOpen(!octNovPeriodOpen)}
+                  aria-label="Oct 15 through Nov 14, 2026 report"
+                >
+                  <span className="period-title">Oct 15 through Nov 14, 2026</span>
+                  <span className="period-badge">Latest</span>
+                  <span className="accordion-icon">{octNovPeriodOpen ? '−' : '+'}</span>
+                </button>
+                {octNovPeriodOpen && <OctNovReport />}
+              </div>
+
+              {/* ── Sep 15 – Oct 14, 2026 Period ── */}
+              <div className="period-accordion" style={{ marginTop: '1.5rem' }}>
                 <button
                   className={`period-accordion-header ${sepOctPeriodOpen ? 'active' : ''}`}
                   type="button"
@@ -146,7 +164,6 @@ function App() {
                   aria-label="Sep 15 through Oct 14, 2026 report"
                 >
                   <span className="period-title">Sep 15 through Oct 14, 2026</span>
-                  <span className="period-badge">Latest</span>
                   <span className="accordion-icon">{sepOctPeriodOpen ? '−' : '+'}</span>
                 </button>
                 {sepOctPeriodOpen && <SepOctReport />}
